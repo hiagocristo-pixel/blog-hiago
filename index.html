@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Pescador | Guia Absoluto de Peixes Brasileiros</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #0284c7;
+            --accent: #b45309;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #334155;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a, #0369a1);
+            color: white;
+            text-align: center;
+            padding: 3.5rem 1rem;
+            border-bottom: 6px solid var(--accent);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-style: italic;
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .nav-categories {
+            background-color: #1e293b;
+            padding: 0.8rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-categories a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .nav-categories a:hover {
+            color: var(--secondary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            border-left: 6px solid var(--secondary);
+        }
+
+        .category-title {
+            color: #0f172a;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-top: 4rem;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .fish-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 3.5rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .fish-header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 1.2rem 2rem;
+        }
+
+        .fish-header h3 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .fish-img-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            background-color: #cbd5e1;
+            position: relative;
+        }
+
+        .fish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fish-body {
+            padding: 2rem;
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-info {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .fish-img-container {
+                height: 220px;
+            }
+        }
+
+        .info-block {
+            background-color: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .info-block h4 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.4rem;
+        }
+
+        .strategy-box {
+            background-color: #fef3c7;
+            border-left: 5px solid var(--accent);
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .strategy-box h4 {
+            margin-top: 0;
+            color: #78350f;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 6rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manual do Pescador</h1>
+        <p>O maior acervo técnico de pesca de água doce do Brasil</p>
+    </header>
+
+    <nav class="nav-categories">
+        <a href="#gigantes">Gigantes de Couro</a>
+        <a href="#predadores">Predadores de Escama</a>
+        <a href="#redondos">Redondos & Onívoros</a>
+        <a href="#variedades">Variedades & Médios</a>
+    </nav>
+
+    <div class="container">
+        
+        <section class="intro">
+            <h2>Guia Completo: 25 Espécies Nacionais</h2>
+            <p>Seja bem-vindo ao catálogo definitivo das águas continentais do Brasil. Compilamos as 25 principais espécies que desafiam os pescadores em rios, lagos e pesqueiros do país. Entenda o comportamento, localize os melhores pontos de arremesso e prepare o equipamento correto seguindo as diretrizes de nossos especialistas.</p>
+        </section>
+
+        <h2 id="gigantes" class="category-title">Os Gigantes de Couro</h2>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Pirarara (Phractocephalus hemioliopterus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_jceo87KoSWrFEqn3QTFzMmIQYE0a9AFOGvVIpTsMRQ&s=10" alt="Pirarara" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias Amazônica e Araguaia-Tocantins. Habita poços profundos, canais principais e áreas de confluência de rios, frequentemente perto de estruturas de pedras.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Pedaços grandes ou cabeças de peixes (piau, curimbatá) e grandes tufos de minhocuçu.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Use linhas grossas (80 a 100 lbs) e anzóis encastoados. A arrancada inicial da pirarara procura estruturas no fundo; mantenha a fricção regulada no limite para evitar que ela corte a linha nas pedras.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Piraíba (Brachyplatystoma filamentosum)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://www.planocritico.com/wp-content/uploads/2022/12/Imagens-de-criticas-2.png" alt="Piraíba" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Grandes calhas dos rios das bacias Amazônica e Araguaia-Tocantins. Prefere poços extremamente profundos localizados logo após curvas acentuadas do rio.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Peixes vivos ou mortos de médio porte (como piaus de até 1kg ou corvinas inteiras).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>O maior peixe de couro do Brasil exige carretilhas pesadas perfil alto e varas de ação pesada (até 120 lbs). Acomode a isca no fundo do poço e use anzóis circulares (Circle Hook) de tamanho 10/0 a 14/0.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Jaú (Zungaro zungaro)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://images.iscabox.com/especies/jau-guia-completo-pesca-esportiva.webp" alt="Jaú" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias Amazônica, Paraná e Paraguai. Vive entocado em poços de pedrais, logo abaixo de grandes quedas d'água e cachoeiras violentas.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Peixes vivos com espinhos ou cascudos, traíras médias e piaus.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>A briga com o Jaú é vertical. Ao sentir o peixe morder, fisgue energicamente e recolha o máximo possível para tirá-lo do fundo de pedras onde ele costuma travar o corpo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Pintado (Pseudoplatystoma corruscans)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://fishcode.com.br/cdn/shop/products/pintado.jpg?v=1679429706" alt="Pintado" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias do Paraná, Paraguai e São Francisco. Habita poços profundos na calha central do rio e zonas sombreadas de saídas de canais.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Tuviras, muçuns, pequenos piaus e lambaris grandes vivos.</li>
+                            <li><strong>Artificiais:</strong> Jigs pesados trabalhados lentamente rente ao fundo.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>O pintado tem comportamento de ataque calmo. Deixe o peixe carregar a isca por alguns segundos antes de desferir a fisgada firme. Chumbadas corrediças ajudam a evitar que o peixe sinta resistência inicial.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Cachara (Pseudoplatystoma fasciatum)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://cdn.awsli.com.br/2500x2500/1181/1181461/produto/43756487780bc6efc8.jpg" alt="Cachara" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias Amazônica, Araguaia-Tocantins e Pantanal. Prefere as proximidades das margens fluviais, raízes expostas e camalotes de vegetação.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Tuviras, jejus e pequenos peixes de escama da região.</li>
+                            <li><strong>Artificiais:</strong> Iscas de meia-água profundas (crankbaits) raspando o leito.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Pesque rente às galhadas marginais usando técnica de rodada ou ancorado. Evite dar folga após a fisgada, pois a cachara busca abrigo nas estruturas rapidamente.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Surubim (Pseudoplatystoma reticulatum)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://kipeixe.com.br/media/catalog/product/cache/1/thumbnail/600x/17f82f742ffe127f42dca9de82fb58b1/6/0/600e321a-e638-43bc-96f1-650a706d2fc8_1_1.jpg" alt="Surubim" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Grande ocorrência nas bacias Amazônica, Araguaia e Prata. Gosta de canais de rios caudalosos e leitos arenosos profundos.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Tuviras longas, muçuns e piaus cortados em filetes espessos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Utilize linhas de monofilamento grossas devido à abrasão com o fundo. A técnica do corrico (trolling) com iscas artificiais de profundidade em velocidade reduzida é altamente produtiva.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Barbado (Pinirampus pirinampu)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://www.aquarismopaulista.com/wp-content/uploads/2017/08/Pinirampus-pirinampu3.jpg" alt="Barbado" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias do Paraná, Paraguai, Tocantins e Amazonas. Habita correntes médias, poços medianos e áreas de praia fluvial.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Sardinhas, pedaços de peixes locais e vísceras de frango.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>O barbado caça ativamente em grupos. A técnica de rodar o barco à deriva mantendo a isca suspensa a poucos centímetros do chão do rio funciona perfeitamente para localizar os cardumes.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Jundiá (Rhamdia quelen)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://panoramadaaquicultura.com.br/wp-content/uploads/2018/06/abertjundia69.gif" alt="Jundiá" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Rios de águas calmas e frias das regiões Sul, Sudeste e Centro-Oeste do país. Prefere leitos lodosos e remansos escuros.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Minhocas vermelhas, miúdos de boi, pedaços de queijo e pequenos peixes mortos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Pesca noturna ou em dias de chuva torrencial e águas turvas. Use equipamentos leves com chumbada leve de fundo e anzol pequeno perto de barrancos lodosos.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 id="predadores" class="category-title">Predadores de Escama</h2>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Pirarucu (Arapaima gigas)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYRwDgJGYIGZ4AFjDZQBTlCD3Rue8GvelEnrpT500iYM3t9uko5ggcHD8&s=10" alt="Pirarucu" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacia Amazônica (lagos de várzea, restingas e lagos pretos calmos). Presente de forma controlada em grandes complexos de pesca esportiva.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Peixes inteiros de médio porte (curimbatás, piaus e traíras).</li>
+                            <li><strong>Artificiais:</strong> Streamers grandes de fly e plugs reforçados de meia-água.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Monitore o visual do peixe subindo para respirar na superfície. Arremesse um pouco à frente do local do "boato". Exige tralha pesada com cabos de aço maleáveis e linhas multifilamento grossas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Dourado (Salminus brasiliensis)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://axzo1bmbnktd.compat.objectstorage.sa-vinhedo-1.oraclecloud.com/maracajuemfoco/novidade/e85b41fd7d5ca88143aa5895cfc64b93blob" alt="Dourado" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias do rio Paraná, Paraguai, Uruguai e São Francisco. Habita canais correntes rápidos, quedas d'água e corredeiras de pedras.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Tuviras, lambaris e piaus vivos.</li>
+                            <li><strong>Artificiais:</strong> Plugs de meia-água barulhentos e colheres douradas metálicas.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>A mandíbula do Dourado é puro osso. A fisgada inicial deve ser vigorosa para cravar o anzol. Mantenha a linha esticada continuamente durante os saltos do peixe para evitar que ele solte a isca.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Tucunaré (Cichla spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://cdn.interago.com.br/img/png/w_0_q_8/5/mc/Novo%20cat%C3%A1logo/Tucunar%C3%A9/tucunare-min" alt="Tucunaré" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Nativo do Norte, mas espalhado por lagos e represas do Sudeste e Centro-Oeste. Gosta de troncos caídos, pedrais e praias ensolaradas límpidas.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Artificiais:</strong> Iscas de superfície (hélices, zaras e poppers) e sticks de meia-água.</li>
+                            <li><strong>Naturais:</strong> Lambaris vivos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Ataques territoriais. O som provocado pelas iscas artificiais de hélice enlouquece o predador. Se o peixe refugar ou errar o ataque inicial, passe instantaneamente para uma isca soft ou jig de fundo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Traíra (Hoplias malabaricus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://blogdopescador.com/wp-content/uploads/2021/11/traira-peixe.jpg" alt="Traíra" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Toda a extensão do Brasil. Habita lagoas marginais paradas, brejos rasos, represas e valas ricas em plantas aquáticas.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Artificiais:</strong> Frogs com proteção anti-enrosco e iscas de silicone (shads e worms).</li>
+                            <li><strong>Naturais:</strong> Filetes de carne vermelha ou pedaços de peixes mortos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>A traíra caça à espreita parada na vegetação. Arremesse o sapinho de borracha por cima dos capins aquáticos e puxe pausadamente. O uso de empate de aço curto é indispensável por conta dos dentes agulha.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Bicuda (Boulengerella spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://s2.glbimg.com/We6S3Usw8_hb-WJnERAHE2Vyyso=/s.glbimg.com/jo/g1/f/original/2015/01/14/04-bicuda.jpg" alt="Bicuda" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias do Amazonas e Orinoco, além dos rios rápidos do Tocantins. Prefere correntes rápidas na parte superior da água.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Artificiais:</strong> Plugs de superfície compridos trabalhados em velocidade extrema, e colheres leves.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Peixe extremamente veloz que ataca na superfície da água. Trabalhe a isca artificial sem pausas e de forma contínua. Possui boca rígida e comprida; use anzóis de boa qualidade e linhas multifilamento finas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Aruanã (Osteoglossum bicirrhosum)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/bf/Osteoglossum_bicirrhosum.JPG" alt="Aruanã" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacia Amazônica e Araguaia. Gosta de lagos calmos, igapós inundados e margens com árvores baixas pendendo sobre a água.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Artificiais:</strong> Pequenas zaras de superfície, poppers de tamanho médio e moscas flutuantes de fly.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>O aruanã salta para fora da água para capturar presas nos galhos. Faça arremessos precisos embaixo das copas das árvores na margem. Evite forçar demais após a fisgada, pois a boca dele rasga facilmente.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 id="redondos" class="category-title">Os Redondos e Onívoros de Peso</h2>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Tambaqui (Colossoma macropomum)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://static.wixstatic.com/media/cd8fa9_9c9b05e338de4c20999f1f55c097bead~mv2.png/v1/fill/w_568,h_426,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/cd8fa9_9c9b05e338de4c20999f1f55c097bead~mv2.png" alt="Tambaqui" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Nativo da Bacia Amazônica e amplamente introduzido em pesqueiros das regiões Sudeste e Centro-Oeste do país.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Castanhas, sementes, massas à base de ração e pedaços de salsicha.</li>
+                            <li><strong>Artificiais:</strong> Miçangas e anteninhas flutuantes montadas na superfície.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Em pesqueiros, use o sistema de bóia cevadeira. A bóia joga ração na água e atrai o cardume à tona; posicione sua miçanga simulando o grão exatamente na área alimentada.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Pacu (Piaractus mesopotamicus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://pisciculturasaofrancisco.com.br/wp-content/uploads/2022/07/pacu-2.jpg" alt="Pacu" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacia do Prata (rios Paraná e Paraguai). Frequenta trechos de rios cobertos por árvores frutíferas e barrancos sombreados.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Coquinhos de tucum, milho cozido azedo, caranguejos de rio e massas consistentes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>A técnica clássica consiste em "bater" a isca (como o tucum) na água próximo às margens para mimetizar o som dos frutos caindo naturalmente. Requer silêncio total abordo.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <h2 id="variedades" class="category-title">Variedades de Médio e Pequeno Porte</h2>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Matrinxã (Brycon spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://s2-globorural.glbimg.com/GDZGdoC4joDuZUIqktzxe-7dmxc=/0x0:780x440/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_afe5c125c3bb42f0b5ae633b58923923/internal_photos/bs/2022/9/9/QAPmnHRBGo4N4WUq7o0Q/2014-01-30-matrinxa.jpg" alt="Matrinxã" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias Amazônica, Tocantins e rios de águas rápidas do Centro-Oeste. Gosta de canais limpos com forte correnteza.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Insetos grandes, sementes, minhocuçu e pequenos filetes de peixe.</li>
+                            <li><strong>Artificiais:</strong> Pequenos plugs de meia-água e spinners metálicos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>A matrinxã possui dentes afiados que cortam linhas facilmente. Use um empate curto de aço (5 a 10 cm). Arremesse a isca nas áreas de transição de correntes lentas e rápidas do rio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Corvina de Água Doce (Plagioscion squamosissimus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://fishcode.com.br/cdn/shop/products/corvinaaguadoce.png?v=1666967050" alt="Corvina" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacia Amazônica, introduzida com muito sucesso nos reservatórios e grandes represas do Sudeste e bacia do Paraná.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Camarões de água doce (vivos ou mortos) e pequenos lambaris.</li>
+                            <li><strong>Artificiais:</strong> Jigs de cerda e pequenos Shads de silicone acoplados a jig heads.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Peixe essencialmente bentônico que vive em grandes cardumes no fundo de lagos de represas. Utilize a técnica da pesca vertical em profundidade, movimentando o jig de silicone suavemente próximo ao fundo.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Piraputanga (Brycon hilarii)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Bonito05.jpg" alt="Piraputanga" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacia do rio Paraguai, famosa nos rios cristalinos da região de Bonito (MS) e Pantanal. Gosta de águas correntes e transparentes.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Pequenos frutos, milho verde verde picado e miolo de pão.</li>
+                            <li><strong>Artificiais:</strong> Mini plugs de meia-água e spinners dourados pequenos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Peixe de visão apurada. Exige o uso de líderes de fluorocarbono finos e arremessos distantes sem fazer alarde na água. Procure arremessar em locais onde folhas e frutos caem.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Tilápia (Oreochromis niloticus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5qNK_M7y_D68OeK6uY0UoYCenhUzGrHBy8Oj5OGu07UpUsELsnSnXbuuC&s=10" alt="Tilápia" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Espécie aclimatada em lagos, lagoas urbanas, grandes represas e pesque-pagues de praticamente todo o território nacional.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Massas aromáticas (fubá, queijo), minhoca vermelha e larvas de mosca.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Utilize equipamento ultraleve (ultralight). Boias de pena delicadas reguladas com chumbo leve ajudam o peixe a morder sem sentir resistência. Requer silêncio total na margem.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Lambari (Astyanax spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://fishcode.com.br/cdn/shop/products/MascarapeixesFishCode_978x692px_9.png?v=1665164723" alt="Lambari" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Rios de pequeno porte, riachos limpos, lagos e córregos de cabeceira por todo o território nacional brasileiro.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Pedacinhos minúsculos de minhoca, massinha de farinha com queijo ou larvas de mosca.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Use varas telescópicas finas de mão e anzóis pequenos (Crystal nº 14 a 18). Uma pequena boia ajuda a perceber as fisgadas rápidas típicas da espécie. Ótima pescaria recreativa.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Piau (Leporinus spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://images.tcdn.com.br/img/img_prod/749804/piau_tres_pintas_leporinus_friderici_1799_1_19eed4b71780a7e51dd8456153d53550.jpg" alt="Piau" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Ocorrência em bacias fluviais de norte a sul do país. Gosta de pedrais rasos, poços lentos e margens arborizadas.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Milho azedo, cupim da terra, macarrão cozido e massinhas pequenas de farinha de trigo.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>A criação de uma área de ceva consistente com farelo e milho dias antes eleva o sucesso de capturas. Use equipamentos de ação leve, anzol Maruseigo pequeno e fisgue ao notar o toque contínuo na linha.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Piapara (Leporinus elongatus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://fishcode.com.br/cdn/shop/products/MascarapeixesFishCode_978x692px_22.png?v=1667050447" alt="Piapara" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacia do rio Paraná e Uruguai. Vive em poços profundos situados bem no meio de correntes fortes e pedrais profundos.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Caranguejos inteiros pequenos, milho cozido enfiado no anzol e caramujos terrestres.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Pesca pesada de fundo ancorada. Mantenha a vara fixada no suporte do barco com a linha esticada e sintonizada. A piapara "belisca" sutilmente a isca antes de puxar de vez; a fisgada requer precisão.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Armado / Abotoado (Pterodoras granulosus)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://blog.pescagerais.com.br/wp-content/uploads/2020/11/peixe-abotoado.jpg" alt="Armado" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Bacias do Paraná, Paraguai e Uruguai. Frequenta o leito lamacento profundo de rios de médio a grande porte.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Miolos de pão amanhecido amassados, pedaços de queijo duro ou salame cozido.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Peixe dotado de placas laterais duras e espinhos rígidos nas nadadeiras. Use técnicas simples de fundo com chumbo oliva pesado. Tenha cautela redobrada durante o manuseio para evitar ferimentos com os espinhos espessos.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Cará (Cichlasoma spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://hobbyeoutdoor.com/wp-content/uploads/2025/03/AdobeStock_194606613.webp" alt="Cará" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Lagoas, canais de irrigação, poças profundas permanentes e remansos lodosos de rios calmos em todo o território nacional.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Pedaços de minhoca da terra, massas doces ou pequenos insetos aquáticos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>Semelhante ao lambari, mas habita a zona inferior da coluna d'água. Posicione a isca e o anzol bem próximos ao fundo de barro ou areia. Excelente diversão com equipamento ultraleve.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fish-card">
+            <div class="fish-header"><h3>Cascudo (Hypostomus spp.)</h3></div>
+            <div class="fish-img-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4YqKl8Gho8lTUSBIttq3Abv2Nt_V5fQEipbx3dWlycidztUQgFX5AWAw&s=10" alt="Cascudo" class="fish-img">
+            </div>
+            <div class="fish-body">
+                <div class="grid-info">
+                    <div class="info-block">
+                        <h4>Onde Encontrar</h4>
+                        <p>Presente no fundo de rios, córregos e represas de todo o Brasil, fixados em pedras e troncos submersos raspando algas.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Melhores Iscas</h4>
+                        <ul>
+                            <li><strong>Naturais:</strong> Pequenos pedaços de minhoca ou massas espessas de fundo (capturas ocasionais).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="strategy-box">
+                    <h4>Estratégia de Captura</h4>
+                    <p>O cascudo possui hábito alimentar detritívoro/algívoro e boca em ventosa voltada para o chão, sendo raro na pesca convencional de anzol. As capturas esportivas acidentais ocorrem rente a pedrais densos usando anzóis bem pequenos no fundo.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Manual do Pescador. Preserve nossos rios e pratique sempre o Pesque e Solte.</p>
+    </footer>
+
+</body>
+</html>
